@@ -91,7 +91,7 @@ class F16_electric_PDRSDec24_confidence_factor(BaseVariable):
                 individual_heat_pump_thermal_capacity < 10
             ],
             [
-                1,
+                0.7,
                 np.select(
                     [calculated_com_peak_load >= 1],
                     [1],
@@ -100,7 +100,7 @@ class F16_electric_PDRSDec24_confidence_factor(BaseVariable):
             ])
 
         return confidence_factor
-    
+
 
 class F16_electric_PDRSDec24_Ref_Elec(BaseVariable):
     """ Annual Electrical Energy used by a reference electric resistance water heater in a year

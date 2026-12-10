@@ -93,7 +93,7 @@
       [
         0.3889,
         0.3088,
-        1,
+        0.7,
         0.54545
       ]
 
@@ -216,9 +216,9 @@
     F16_gas_energy_savings:
       [
         0,      #deemed gas -0.532 + deemed electricity -3.833 = -4.365
-        0,      #deemed gas -50.114 + deemed electricity -33.333  = -80.447
-        18.586,  #deemed gas 19.03 + deemed electricity -0.444 = 18.586
-        44.13
+        0,      #deemed gas -50.115 + deemed electricity -33.333  = -80.447
+        13.010, #deemed gas 13.321 + deemed electricity -0.311 = 13,010
+        44.13   #deemed gas 61.621 + deemed electricity -17.490 = 44,130
       ]
 
 - name: F16_gas esc calculation

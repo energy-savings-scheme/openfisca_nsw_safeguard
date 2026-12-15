@@ -7,6 +7,34 @@ from openfisca_nsw_safeguard.entities import Building
 import numpy as np
 
 
+class F17_BCA_climate_zone_by_postcode_int(BaseVariable):
+    value_type = int
+    entity = Building
+    definition_period = ETERNITY
+    metadata={
+        'variable-type' : 'inter-interesting'
+    }
+
+    def formula(buildings, period, parameters):
+        postcode = buildings('F17_ESS__postcode', period)
+        # Returns an integer
+        climate_zone = parameters(period).ESS.ESS_general.table_A26_May25_BCA_climate_zone_by_postcode
+        climate_zone_int = climate_zone.calc(postcode)
+        return climate_zone_int
+    
+
+class F17_get_HP_zone_by_BCA_climate_zone(BaseVariable): 
+    value_type = int
+    entity = Building
+    definition_period = ETERNITY
+    
+    def formula(building, period, parameters):
+        BCA_climate_zone = building('F17_BCA_climate_zone_by_postcode_int', period)
+        heat_pump_zone = parameters(period).ESS.ESS_general.heat_pump_zone_by_BCA_climate_zone
+        heat_pump_zone_int = heat_pump_zone.calc(BCA_climate_zone)
+        return heat_pump_zone_int
+
+
 class F17_individual_heat_pump_thermal_capacity(BaseVariable):
     value_type = float
     entity = Building
@@ -51,7 +79,7 @@ class F17_confidence_factor(BaseVariable):
                 individual_heat_pump_thermal_capacity < 10
             ],
             [
-                1,
+                0.7,
                 np.select(
                     [calculated_com_peak_load >= 1],
                     [1],
@@ -189,7 +217,6 @@ class F17_ESC_calculation(BaseVariable):
         electricity_certificate_conversion_factor = 1.06
         gas_savings = buildings('F17_deemed_activity_gas_savings', period) #gas savings and deemed activity gas savings are the same value
         gas_certificate_conversion_factor = 0.47
-        
         F17_eligible_ESCs = np.select(
             [
                 installation_eligibility,

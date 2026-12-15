@@ -52,7 +52,7 @@
       [
         0.3889,
         0.3088,
-        1,
+        0.7,
         0.54545
       ]
 
@@ -237,4 +237,124 @@
         9.22915,
         0,
         12.99535
+      ]
+
+- name: F17 check heatpump zone with postcode
+  period: 2024
+  absolute_error_margin: 0.1
+  input:
+    F17_ESS__postcode:
+      [
+        2450, # BCA Climate zone 2
+        2830, # BCA Climate zone 4
+        2000, # BCA Climate zone 5
+        2150, # BCA Climate zone 6
+        2350, # BCA Climate zone 7
+        2624  # BCA Climate zone 8
+      ]
+  output:
+    F17_get_HP_zone_by_BCA_climate_zone:
+      [
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        5.0,
+        5.0
+      ]
+
+- name: F17 check factor with postcode
+  period: 2024
+  absolute_error_margin: 0.1
+  input:
+    F17_ESS__postcode:
+      [
+        2148,
+        2640,
+        2311,
+        2800,
+        2024,
+        2627,
+        2335
+      ]
+  output:
+    F17_regional_network_factor:
+      [
+        1,
+        1.03,
+        1,
+        1.03,
+        1,
+        1.03,
+        1
+      ]
+
+- name: test F17 ESC calculation 2
+  period: 2024
+  absolute_error_margin: 0.01
+  input:
+    F17_ESS__postcode:
+      [
+        2333, # RHEEM             | 551180
+        2390, # SOLARBUILD        | NA32-260A
+        2477, # MIDEA             | 170HPM2
+        2000, # AUTOMATIC HEATING | REVERE5CHP-80-4T5000-S-2C
+        2480  # ENERMAX           | ESW-HPS-YF-018-0500-A
+      ]
+    F17_installation_activity:
+      [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    F17_com_peak_load:
+      [
+        101,
+        94,
+        108,
+        14865,
+        466
+      ]
+    F17_HP_gas:
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    F17_HP_elec:
+      [
+        10.66,
+        8.52,
+        12.45,
+        1974.6,
+        60.04
+      ]
+    F17_number_of_heat_pumps:
+      [
+        1,
+        1,
+        2,
+        5,
+        1
+      ]
+    F17_total_heat_pump_thermal_capacity:
+      [
+        3.1,
+        3.12,
+        3,
+        323,
+        15.6
+      ]
+  output:
+    F17_ESC_calculation:
+      [
+        11.19,
+        12.99,
+        9.23,
+        1768.14,
+        55.58
       ]
